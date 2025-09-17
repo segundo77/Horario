@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horario - Derecho y Turismo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --derecho: #868686;
+            --turismo: #33c5ff;
+            --sincronica: #f3cfadb3;
+            --asincronica: #D5EAEF;
+            --border-color: rgba(208, 208, 208, 0.5);
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .contenedor {
+            max-width: 1200px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-weight: 400;
+        }
+        
+        .leyendas {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .leyenda-carrera, .leyenda-modalidad {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .leyenda-titulo {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .leyenda-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .leyenda-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .derecho-color {
+            background-color: var(--derecho);
+        }
+        
+        .turismo-color {
+            background-color: var(--turismo);
+        }
+        
+        .sinc-color {
+            background-color: var(--sincronica);
+        }
+        
+        .asinc-color {
+            background-color: var(--asincronica);
+        }
+        
+        .leyenda-icono {
+            width: 20px;
+            text-align: center;
+        }
+        
+        table {
+            border-collapse: collapse;
+            text-align: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: white;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        table:hover {
+            box-shadow: var(--hover-shadow);
+        }
+        
+        table th, table td {
+            border: 1px solid var(--border-color);
+            padding: 15px 8px;
+            position: relative;
+        }
+        
+        th {
+            padding: 16px 10px;
+            text-transform: uppercase;
+            font-weight: 600;
+            background: #2c3e50;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .hora {
+            width: 120px;
+            padding: 0px 10px;
+            font-weight: 500;
+            background: #f8f9fa;
+        }
+        
+        .hora-cell {
+            background: #f8f9fa;
+            font-weight: 500;
+        }
+        
+        .materia {
+            padding: 12px 15px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 80px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .materia:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+        }
+        
+        .materia::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 9px; /*Barrita de materia ---------------------------------*/
+        }
+        
+        .derecho::before {
+            background-color: var(--derecho);
+        }
+        
+        .turismo::before {
+            background-color: var(--turismo);
+        }
+        
+        .materia.sincronica {
+            background-color: var(--sincronica);
+        }
+        
+        .materia.asincronica {
+            background-color: var(--asincronica);
+        }
+        
+        .materia-content {
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .materia-titulo {
+            font-weight: 500;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .materia-detalle {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        
+        .materia-carrera {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .derecho-carrera {
+            background-color: var(--derecho);
+            color: white;
+        }
+        
+        .turismo-carrera {
+            background-color: var(--turismo);
+            color: white;
+        }
+        
+        .empty-cell {
+            background: repeating-linear-gradient(
+                45deg,
+                #f8f9fa,
+                #f8f9fa 5px,
+                #f0f2f5 5px,
+                #f0f2f5 10px
+            );
+        }
+        
+        .icono-carrera {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .derecho .icono-carrera {
+            color: var(--derecho);
+        }
+        
+        .turismo .icono-carrera {
+            color: var(--turismo);
+        }
+        
+        @media (max-width: 992px) {
+            table {
+                font-size: 0.85rem;
+            }
+            
+            th, td {
+                padding: 12px 5px;
+            }
+            
+            .hora {
+                width: 100px;
+            }
+            
+            .materia {
+                padding: 10px 8px;
+                min-height: 70px;
+            }
+            
+            .leyendas {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+                font-size: 0.8rem;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .materia {
+                min-width: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="header">
+            <h1><i class="far fa-calendar-alt"></i> Horario- Derecho y Turismo</h1>
+        </div>
+        
+        <div class="leyendas">
+            <div class="leyenda-carrera">
+                <div class="leyenda-titulo">Carreras</div>
+                <div class="leyenda-item">
+                    <div class="leyenda-color derecho-color"></div>
+                    <span>Derecho</span>
+                </div>
+                <div class="leyenda-item">
+                    <div class="leyenda-color turismo-color"></div>
+                    <span>Turismo</span>
+                </div>
+            </div>
+            
+            <div class="leyenda-modalidad">
+                <div class="leyenda-titulo">Modalidad de Clase</div>
+                <div class="leyenda-item">
+                    <div class="leyenda-color asinc-color"></div>
+                    <span>Asincrónica</span>
+                </div>
+                <div class="leyenda-item">
+                    <div class="leyenda-color sinc-color"></div>
+                    <span>Sincrónica</span>
+                </div>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th class="hora">Hora</th>
+                    <th>Lunes</th>
+                    <th>Martes</th>
+                    <th>Miércoles</th>
+                    <th>Jueves</th>
+                    <th>Viernes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="hora-cell">15:00 - 16:00</td>
+                    <td class="empty-cell"></td>
+                    <td class="asincronica">
+                        <div class="materia asincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-balance-scale"></i></div>
+                                <div class="materia-titulo">Teoría General de las obligaciones y contratos II</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-laptop"></i> Asincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="empty-cell"></td>
+                    <td class="empty-cell"></td>
+                    <td class="empty-cell"></td>
+                </tr>
+                <tr>
+                    <td class="hora-cell">17:00 - 18:00</td>
+                    <td class="asincronica">
+                        <div class="materia asincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-gavel"></i></div>
+                                <div class="materia-titulo">Derecho Penal II</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-laptop"></i> Asincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="asincronica">
+                        <!-- Derecho -->
+                        <div class="materia asincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-book"></i></div>
+                                <div class="materia-titulo">Código Orgánico de la Función Judicial</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-laptop"></i> Asincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Turismo -->
+                        <div class="materia asincronica turismo" style="margin-top: 10px;">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-globe"></i></div>
+                                <div class="materia-titulo">Epistemología del turismo</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-laptop"></i> Asincrónica
+                                </div>
+                                <div class="materia-carrera turismo-carrera">Turismo</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="empty-cell"></td>
+                    <td class="empty-cell"></td>
+                    <td class="empty-cell"></td>
+                </tr>
+                <tr>
+                    <td class="hora-cell">18:00 - 19:00</td>
+                    <td class="empty-cell"></td>
+                    <td class="empty-cell"></td>
+                    <td class="sincronica">
+                        <!-- Derecho -->
+                        <div class="materia sincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-landmark"></i></div>
+                                <div class="materia-titulo">Derecho Administrativo I</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-video"></i> Sincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Turismo -->
+                        <div class="materia sincronica turismo" style="margin-top: 10px;">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-comment"></i></div>
+                                <div class="materia-titulo">Introducción a la comunicación académica</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-video"></i> Sincrónica
+                                </div>
+                                <div class="materia-carrera turismo-carrera">Turismo</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="empty-cell"></td>
+                    <td class="sincronica">
+                        <div class="materia sincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-coins"></i></div>
+                                <div class="materia-titulo">Derecho Bancario y de Seguros</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-video"></i> Sincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="hora-cell">19:00 - 20:00</td>
+                    <td class="asincronica">
+                        <div class="materia asincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-landmark"></i></div>
+                                <div class="materia-titulo">Derecho Administrativo I</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-laptop"></i> Asincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="empty-cell"></td>
+                    <td class="empty-cell"></td>
+                    <td class="sincronica">
+                        <!-- Derecho -->
+                        <div class="materia sincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-book"></i></div>
+                                <div class="materia-titulo">Código Orgánico de la Función Judicial</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-video"></i> Sincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Turismo -->
+                        <div class="materia sincronica turismo" style="margin-top: 10px;">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-globe"></i></div>
+                                <div class="materia-titulo">Epistemología del turismo</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-video"></i> Sincrónica
+                                </div>
+                                <div class="materia-carrera turismo-carrera">Turismo</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="empty-cell"></td>
+                </tr>
+                <tr>
+                    <td class="hora-cell">20:00 - 21:00</td>
+                    <td class="asincronica">
+                        <div class="materia asincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-chart-line"></i></div>
+                                <div class="materia-titulo">Economía Política Enfocada al Derecho</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-laptop"></i> Asincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Turismo -->
+                        <div class="materia asincronica turismo" style="margin-top: 10px;">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-comment"></i></div>
+                                <div class="materia-titulo">Introducción a la comunicación académica</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-laptop"></i> Asincrónica
+                                </div>
+                                <div class="materia-carrera turismo-carrera">Turismo</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="asincronica">
+                        <div class="materia asincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-coins"></i></div>
+                                <div class="materia-titulo">Derecho Bancario y de Seguros</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-laptop"></i> Asincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="empty-cell"></td>
+                    <td class="sincronica">
+                        <div class="materia sincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-chart-line"></i></div>
+                                <div class="materia-titulo">Economía Política Enfocada al Derecho</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-video"></i> Sincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Turismo - Pensamiento Computacional -->
+                        <div class="materia sincronica turismo" style="margin-top: 10px;">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-laptop-code"></i></div>
+                                <div class="materia-titulo">Pensamiento Computacional</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-video"></i> Sincrónica
+                                </div>
+                                <div class="materia-carrera turismo-carrera">Turismo</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="sincronica">
+                        <div class="materia sincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-balance-scale"></i></div>
+                                <div class="materia-titulo">Teoría General de las obligaciones y contratos II</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-video"></i> Sincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="hora-cell">21:00 - 22:00</td>
+                    <td class="empty-cell"></td>
+                    <td class="empty-cell"></td>
+                    <td class="sincronica">
+                        <div class="materia sincronica derecho">
+                            <div class="materia-content">
+                                <div class="icono-carrera"><i class="fas fa-gavel"></i></div>
+                                <div class="materia-titulo">Derecho Penal II</div>
+                                <div class="materia-detalle">
+                                    <i class="fas fa-video"></i> Sincrónica
+                                </div>
+                                <div class="materia-carrera derecho-carrera">Derecho</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="empty-cell"></td>
+                    <td class="empty-cell"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
